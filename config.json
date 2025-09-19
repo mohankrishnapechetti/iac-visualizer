@@ -1,0 +1,51 @@
+{
+  "server": {
+    "name": "iac-generator",
+    "version": "1.0.0",
+    "description": "Infrastructure as Code Architecture Diagram Generator",
+    "port": 8124
+  },
+  "github": {
+    "webhook_secret": "your-webhook-secret-here",
+    "supported_events": ["pull_request"],
+    "supported_actions": ["opened", "synchronized", "reopened"]
+  },
+  "analysis": {
+    "supported_file_types": [".tf", ".ts", ".js", ".py", ".tf.json"],
+    "security_scan_enabled": true,
+    "cost_estimation_enabled": true,
+    "diagram_types": ["mermaid", "plantuml"]
+  },
+  "notifications": {
+    "slack": {
+      "enabled": true,
+      "channels": ["#infra-review", "#devops"]
+    },
+    "teams": {
+      "enabled": true,
+      "channels": ["Infrastructure Team"]
+    },
+    "discord": {
+      "enabled": false
+    }
+  },
+  "rendering": {
+    "output_directory": "./output",
+    "image_format": "png",
+    "cleanup_after_hours": 24,
+    "image_hosting": {
+      "provider": "imgur",
+      "fallback": "github_gist"
+    }
+  },
+  "cost_estimates": {
+    "currency": "USD",
+    "region": "us-east-1",
+    "update_frequency_days": 30
+  },
+  "security": {
+    "severity_levels": ["low", "medium", "high"],
+    "required_approvals_for_high": true,
+    "auto_label_security_issues": true
+  }
+}

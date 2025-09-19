@@ -1,0 +1,46 @@
+{
+  "name": "iac-generator",
+  "version": "1.0.0",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "webhook": "node src/webhook-server.js",
+    "lambda": "node src/handlers/lambda-handler.js",
+    "bridge": "NODE_TLS_REJECT_UNAUTHORIZED=0 node src/webhook-mcp-bridge.js",
+    "dev": "node --watch src/server.js",
+    "dev:webhook": "node --watch src/webhook-server.js",
+    "dev:bridge": "NODE_TLS_REJECT_UNAUTHORIZED=0 node --watch src/webhook-mcp-bridge.js",
+    "test": "node tests/test-analysis.js",
+    "test:webhook": "node tests/test-webhook.js",
+    "lint": "eslint src/**/*.js",
+    "format": "prettier --write src/**/*.js"
+  },
+  "keywords": [
+    "mcp",
+    "infrastructure-as-code",
+    "terraform",
+    "cdktf",
+    "architecture-diagrams",
+    "devops",
+    "security-analysis",
+    "cost-estimation"
+  ],
+  "author": "DevSecOps Team",
+  "license": "ISC",
+  "description": "Infrastructure as Code Architecture Diagram Generator with security analysis and cost estimation",
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "^11.10.1",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@octokit/rest": "^21.1.1",
+    "dotenv": "^17.2.2",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

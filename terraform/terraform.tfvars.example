@@ -1,0 +1,11 @@
+# AWS Configuration
+aws_region  = "us-east-1"
+environment = "dev"
+
+# GitHub Configuration (required)
+github_token          = "your_github_personal_access_token"
+github_webhook_secret = "your_webhook_secret"
+
+# Optional Notification URLs
+slack_webhook_url = "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK"
+teams_webhook_url = "https://your-tenant.webhook.office.com/webhookb2/YOUR/TEAMS/WEBHOOK"

@@ -1,0 +1,86 @@
+# Serverless Framework configuration for AWS deployment
+service: iac-generator
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+  stage: ${opt:stage, 'dev'}
+  
+  environment:
+    GITHUB_TOKEN: ${env:GITHUB_TOKEN}
+    GITHUB_WEBHOOK_SECRET: ${env:GITHUB_WEBHOOK_SECRET}
+    DIAGRAM_BUCKET: ${self:custom.bucketName}
+    SLACK_WEBHOOK_URL: ${env:SLACK_WEBHOOK_URL, ''}
+    TEAMS_WEBHOOK_URL: ${env:TEAMS_WEBHOOK_URL, ''}
+    IMGUR_CLIENT_ID: ${env:IMGUR_CLIENT_ID, ''}
+  
+  iamRoleStatements:
+    - Effect: Allow
+      Action:
+        - s3:PutObject
+        - s3:GetObject
+        - s3:DeleteObject
+      Resource: "arn:aws:s3:::${self:custom.bucketName}/*"
+    
+    - Effect: Allow
+      Action:
+        - logs:CreateLogGroup
+        - logs:CreateLogStream
+        - logs:PutLogEvents
+      Resource: "*"
+
+functions:
+  webhook:
+    handler: aws-lambda-handler.handler
+    timeout: 60
+    memorySize: 512
+    events:
+      - http:
+          path: /webhook
+          method: post
+          cors: true
+    
+    package:
+      include:
+        - src/**
+        - examples/**
+      exclude:
+        - node_modules/@mermaid-js/**
+        - node_modules/puppeteer/**
+        - "*.md"
+        - test*
+
+resources:
+  Resources:
+    DiagramBucket:
+      Type: AWS::S3::Bucket
+      Properties:
+        BucketName: ${self:custom.bucketName}
+        PublicAccessBlockConfiguration:
+          BlockPublicAcls: false
+          BlockPublicPolicy: false
+          IgnorePublicAcls: false
+          RestrictPublicBuckets: false
+        WebsiteConfiguration:
+          IndexDocument: index.html
+    
+    DiagramBucketPolicy:
+      Type: AWS::S3::BucketPolicy
+      Properties:
+        Bucket: !Ref DiagramBucket
+        PolicyDocument:
+          Statement:
+            - Effect: Allow
+              Principal: "*"
+              Action: s3:GetObject
+              Resource: !Sub "${DiagramBucket}/diagrams/*"
+
+custom:
+  bucketName: iac-generator-diagrams-${self:provider.stage}
+
+plugins:
+  - serverless-offline
+
+package:
+  individually: true
